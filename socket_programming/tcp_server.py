@@ -20,6 +20,5 @@ print("Client says:", message)
 
 client.send("Hello from TCP Server!".encode())
 
-
 client.close()
 server.close()
