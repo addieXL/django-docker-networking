@@ -20,12 +20,16 @@ from django.core.cache import cache
 from django.http import HttpResponse
 
 
+# urlpatterns = [
+#     path('admin/', admin.site.urls),
+#     path ('redis_test/', include('test.urls'))
+#     path('catalog/', include ('catalog.urls'))
+# ]
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path ('redis_test/', include('test.urls'))
-    path('catalog/', include ('catalog.urls'))
+    path('redis_test/', include('test.urls')),
+    path('catalog/', include('catalog.urls')),
 ]
-
 
 # def caching_test(request):
 #     cache.set("mobile:;likes", 0)
