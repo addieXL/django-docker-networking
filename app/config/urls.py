@@ -15,8 +15,19 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
-from django.urls import path
+from django.urls import path , include
+from django.core.cache import cache 
+from django.http import HttpResponse
+
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path ('redis_test/', include('test.urls'))
+    path('catalog/', include ('catalog.urls'))
 ]
+
+
+# def caching_test(request):
+#     cache.set("mobile:;likes", 0)
+#     cache.incr("mobile:likes")
+#     return HttpResponse(f"likes of mobile:(cache.get("mobile:likes"))")
