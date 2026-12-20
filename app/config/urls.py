@@ -16,19 +16,15 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path , include
-from django.core.cache import cache 
-from django.http import HttpResponse
+# from django.core.cache import cache 
+# from django.http import HttpResponse
 
 
-# urlpatterns = [
-#     path('admin/', admin.site.urls),
-#     path ('redis_test/', include('test.urls'))
-#     path('catalog/', include ('catalog.urls'))
-# ]
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('redis_test/', include('test.urls')),
-    path('catalog/', include('catalog.urls')),
+    # path('catalog/', include('catalog.urls')),
+    path('products/', include('products.urls')),
 ]
 
 # def caching_test(request):
