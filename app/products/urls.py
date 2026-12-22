@@ -1,11 +1,5 @@
-from django.http import HttpResponse
 from django.urls import path
-
-
-def home(request):
-    return HttpResponse("Products page works!")
-
-
+from .views import Service_List
 urlpatterns = [
-    path('', home),
+    path("", Service_List.as_view(), name='services')
 ]

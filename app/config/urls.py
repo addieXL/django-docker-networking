@@ -18,6 +18,7 @@ from django.contrib import admin
 from django.urls import path , include
 from django.conf import settings
 from django.conf.urls.static import static
+from debug_toolbar.toolbar import debug_toolbar_urls
 # from django.core.cache import cache 
 # from django.http import HttpResponse
 
@@ -28,7 +29,9 @@ urlpatterns = [
     # path('catalog/', include('catalog.urls')),
     path('products/', include('products.urls')),
     path('profiles/', include('profiles.urls')),
-]
+  
+]+ debug_toolbar_urls()
+
 if settings.DEBUG:
     urlpatterns += static(
         settings.MEDIA_URL,

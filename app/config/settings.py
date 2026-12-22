@@ -31,6 +31,7 @@ ALLOWED_HOSTS = []
 # Application definition
 
 INSTALLED_APPS = [
+    'debug_toolbar',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -41,8 +42,15 @@ INSTALLED_APPS = [
     'profiles.apps.ProfilesConfig',
 ]
 
+import socket
+host, _, ips = socket.gethostbyname_ex(socket.gethostname())
+INTERNAL_IPS = [
+    "127.0.0.1",
+]+ [ip.rsplit(".",1)[0] + ".1" for ip in ips]
+
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'debug_toolbar.middleware.DebugToolbarMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -84,6 +92,16 @@ DATABASES = {
         'PORT': os.environ.get('DB_PORT', '5432'),
     }
 }
+
+CACHES = {
+    "default": {
+        "BACKEND": "django.core.cache.backends.redis.RedisCache",
+        "LOCATION": os.environ.get("REDIS_URL", "redis://redis:6379/0"),
+        "KEY_PREFIX": "newprefix",
+        "VERSION": 1
+    }
+}
+
 
 
 # Password validation
