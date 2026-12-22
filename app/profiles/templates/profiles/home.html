@@ -1,0 +1,420 @@
+
+{% extends "base.html" %}
+
+{% block title %}Profiles | Profile Manager{% endblock %}
+
+{% block content %}
+
+<style>
+    .profile-page {
+        padding: 25px 0;
+    }
+
+    .page-header {
+        background: linear-gradient(135deg, #172554, #2563eb);
+        color: white;
+        padding: 32px;
+        border-radius: 18px;
+        margin-bottom: 30px;
+    }
+
+    .page-header p {
+        color: #cbd5e1;
+    }
+
+    .main-card {
+        border: none;
+        border-radius: 16px;
+        box-shadow: 0 4px 20px rgba(0,0,0,.05);
+    }
+
+    .main-card .card-header {
+        background: white;
+        border-bottom: 1px solid #f1f5f9;
+        padding: 20px;
+        border-radius: 16px 16px 0 0;
+    }
+
+    .main-card .card-body {
+        padding: 24px;
+    }
+
+    .form-control {
+        border-radius: 9px;
+        padding: 11px 13px;
+        border: 1px solid #e2e8f0;
+    }
+
+    .form-control:focus {
+        border-color: #3b82f6;
+        box-shadow: 0 0 0 3px rgba(59,130,246,.12);
+    }
+
+    .btn-primary {
+        background: #2563eb;
+        border-color: #2563eb;
+        border-radius: 9px;
+        padding: 10px 20px;
+    }
+
+    .profile-card {
+        border: 1px solid #edf0f5;
+        border-radius: 16px;
+        background: white;
+        transition: .2s ease;
+        overflow: hidden;
+    }
+
+    .profile-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 25px rgba(0,0,0,.07);
+    }
+
+    .profile-top {
+        padding: 22px;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .profile-avatar {
+        width: 68px;
+        height: 68px;
+        min-width: 68px;
+        border-radius: 50%;
+        object-fit: cover;
+        background: #e2e8f0;
+        border: 3px solid #f1f5f9;
+    }
+
+    .profile-details {
+        padding: 0 22px 18px;
+    }
+
+    .profile-details p {
+        margin-bottom: 12px;
+        color: #64748b;
+        font-size: 14px;
+    }
+
+    .profile-details strong {
+        color: #334155;
+    }
+
+    .profile-actions {
+        padding: 15px 22px;
+        border-top: 1px solid #f1f5f9;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .section-label {
+        font-size: 13px;
+        font-weight: 600;
+        color: #64748b;
+        margin-bottom: 7px;
+    }
+
+    .avatar-placeholder {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 25px;
+        font-weight: 700;
+        color: #2563eb;
+        background: #dbeafe;
+    }
+
+    details summary {
+        cursor: pointer;
+        list-style: none;
+    }
+
+    details summary::-webkit-details-marker {
+        display: none;
+    }
+
+    .edit-area {
+        padding: 20px;
+        background: #f8fafc;
+        border-top: 1px solid #e2e8f0;
+    }
+</style>
+
+<div class="profile-page">
+
+    <!-- HEADER -->
+    <div class="page-header d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div>
+            <h1 class="fw-bold mb-2">Profile Manager</h1>
+            <p class="mb-0">Manage, organize and update your user profiles.</p>
+        </div>
+
+        <a href="#create-profile" class="btn btn-light fw-semibold">
+            + Add New Profile
+        </a>
+    </div>
+
+
+    <!-- CREATE PROFILE -->
+    <section class="card main-card mb-5" id="create-profile">
+
+        <div class="card-header">
+            <h5 class="fw-bold mb-1">Create New Profile</h5>
+            <small class="text-secondary">Enter the details below to register a profile.</small>
+        </div>
+
+        <div class="card-body">
+
+            <form method="POST"
+                  action="{% url 'display_users_page' %}"
+                  enctype="multipart/form-data">
+
+                {% csrf_token %}
+
+                <input type="hidden" name="action" value="create">
+
+                <div class="row g-4">
+
+                    <div class="col-md-6">
+                        <label class="section-label">Full Name</label>
+                        <input class="form-control"
+                               name="name"
+                               maxlength="25"
+                               placeholder="Enter full name"
+                               required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="section-label">Email Address</label>
+                        <input class="form-control"
+                               name="email"
+                               type="email"
+                               placeholder="example@email.com"
+                               required>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="section-label">Age</label>
+                        <input class="form-control"
+                               name="age"
+                               type="number"
+                               min="0"
+                               placeholder="Enter age"
+                               required>
+                    </div>
+
+                    <div class="col-md-8">
+                        <label class="section-label">Address</label>
+                        <input class="form-control"
+                               name="address"
+                               maxlength="255"
+                               placeholder="Enter address"
+                               required>
+                    </div>
+
+                    <div class="col-12">
+                        <label class="section-label">Profile Picture</label>
+                        <input class="form-control"
+                               name="image"
+                               type="file"
+                               accept="image/*">
+                        <small class="text-secondary">Upload JPG, PNG or another supported image format.</small>
+                    </div>
+
+                    <div class="col-12">
+                        <button type="submit" class="btn btn-primary">
+                            Create Profile
+                        </button>
+                    </div>
+
+                </div>
+            </form>
+
+        </div>
+    </section>
+
+
+    <!-- PROFILE LIST -->
+    <section>
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h4 class="fw-bold mb-1">All Profiles</h4>
+                <small class="text-secondary">Your registered users</small>
+            </div>
+
+            <span class="badge bg-primary rounded-pill px-3 py-2">
+                {{ all_users|length }} Profiles
+            </span>
+        </div>
+
+
+        {% if all_users %}
+
+        <div class="row g-4">
+
+            {% for profile in all_users %}
+
+            <div class="col-md-6 col-xl-4">
+
+                <article class="profile-card h-100">
+
+                    <!-- PROFILE HEADER -->
+                    <div class="profile-top">
+
+                        {% if profile.image %}
+                            <img src="{{ profile.image.url }}"
+                                 alt="{{ profile.name }}"
+                                 class="profile-avatar">
+                        {% else %}
+                            <div class="profile-avatar avatar-placeholder">
+                                {{ profile.name|first|upper }}
+                            </div>
+                        {% endif %}
+
+                        <div class="overflow-hidden">
+                            <h5 class="fw-bold mb-1 text-truncate">
+                                {{ profile.name }}
+                            </h5>
+
+                            <small class="text-secondary text-truncate d-block">
+                                {{ profile.email }}
+                            </small>
+                        </div>
+
+                    </div>
+
+
+                    <!-- PROFILE DETAILS -->
+                    <div class="profile-details">
+
+                        <p>
+                            <strong>Age:</strong>
+                            {{ profile.age }}
+                        </p>
+
+                        <p class="mb-0">
+                            <strong>Address:</strong>
+                            {{ profile.address }}
+                        </p>
+
+                    </div>
+
+
+                    <!-- ACTIONS -->
+                    <div class="profile-actions">
+
+                        <details>
+                            <summary class="btn btn-sm btn-outline-primary">
+                                Edit Profile
+                            </summary>
+
+                            <div class="edit-area">
+
+                                <form method="POST"
+                                      action="{% url 'display_users_page' %}"
+                                      enctype="multipart/form-data">
+
+                                    {% csrf_token %}
+
+                                    <input type="hidden" name="action" value="update">
+                                    <input type="hidden" name="profile_id" value="{{ profile.pk }}">
+
+                                    <div class="mb-3">
+                                        <label class="section-label">Name</label>
+                                        <input class="form-control form-control-sm"
+                                               name="name"
+                                               value="{{ profile.name }}"
+                                               maxlength="25"
+                                               required>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label class="section-label">Email</label>
+                                        <input class="form-control form-control-sm"
+                                               name="email"
+                                               type="email"
+                                               value="{{ profile.email }}"
+                                               required>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label class="section-label">Age</label>
+                                        <input class="form-control form-control-sm"
+                                               name="age"
+                                               type="number"
+                                               min="0"
+                                               value="{{ profile.age }}"
+                                               required>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label class="section-label">Address</label>
+                                        <input class="form-control form-control-sm"
+                                               name="address"
+                                               value="{{ profile.address }}"
+                                               required>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label class="section-label">Replace Picture</label>
+                                        <input class="form-control form-control-sm"
+                                               name="image"
+                                               type="file"
+                                               accept="image/*">
+                                    </div>
+
+                                    <button type="submit" class="btn btn-primary btn-sm">
+                                        Save Changes
+                                    </button>
+
+                                </form>
+                            </div>
+                        </details>
+
+
+                        <form method="POST" action="{% url 'display_users_page' %}"
+                              onsubmit="return confirm('Are you sure you want to delete this profile?');">
+
+                            {% csrf_token %}
+
+                            <input type="hidden" name="action" value="delete">
+                            <input type="hidden" name="profile_id" value="{{ profile.pk }}">
+
+                            <button type="submit" class="btn btn-sm btn-outline-danger">
+                                Delete
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        {% else %}
+
+        <div class="card main-card text-center py-5">
+            <div class="card-body">
+                <h5 class="fw-bold">No profiles found</h5>
+                <p class="text-secondary">Start by creating your first profile.</p>
+                <a href="#create-profile" class="btn btn-primary">
+                    Create Profile
+                </a>
+            </div>
+        </div>
+
+        {% endif %}
+
+    </section>
+
+</div>
+
+{% endblock %}

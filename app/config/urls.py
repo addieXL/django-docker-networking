@@ -16,6 +16,8 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path , include
+from django.conf import settings
+from django.conf.urls.static import static
 # from django.core.cache import cache 
 # from django.http import HttpResponse
 
@@ -25,7 +27,13 @@ urlpatterns = [
     path('redis_test/', include('test.urls')),
     # path('catalog/', include('catalog.urls')),
     path('products/', include('products.urls')),
+    path('profiles/', include('profiles.urls')),
 ]
+if settings.DEBUG:
+    urlpatterns += static(
+        settings.MEDIA_URL,
+        document_root=settings.MEDIA_ROOT
+    )
 
 # def caching_test(request):
 #     cache.set("mobile:;likes", 0)

@@ -9,7 +9,7 @@ from .models import Profile
 class Users(View):
     def get(self, request):
         all_users = Profile.objects.all()
-        return render(request, "users/home.html", context={"all_users": all_users})
+        return render(request, "profiles/home.html", context={"all_users": all_users})
 
     def post(self, request):
         action = request.POST.get("action")
